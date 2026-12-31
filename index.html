@@ -6,6 +6,14 @@
 <title>Nếp Việt</title>
 <meta name="claude:search" content="Ứng dụng văn hóa và nghi lễ Việt Nam dạng di động: lịch vạn niên kiểu lịch bloc xé từng tờ, cẩm nang lễ Tết ba miền kèm checklist sắm lễ, văn khấn tự điền thông tin và chế độ hành lễ. Có khám phá phong tục, đố vui văn hóa, xin chữ thư pháp, gieo quẻ thông điệp tích cực và hộp thời gian thẻ tâm nguyện. Phong cách giấy cắt đỏ son, mây cát tường, đèn lồng.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9E1520">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nếp Việt">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Patrick+Hand&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -1015,5 +1023,11 @@ a.btn { text-decoration: none; }
 <script src="fortune.js"></script>
 <script src="cards.js"></script>
 <script src="app.js"></script>
+<script>
+/* Cài như ứng dụng: đăng ký service worker khi chạy trên trang web thật (https hoặc localhost) */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>

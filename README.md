@@ -17,6 +17,16 @@ Không cần build. Mở `index.html` trong trình duyệt, hoặc chạy một 
 npx serve .
 ```
 
+## Cài lên điện thoại (web app)
+
+App là một PWA: có manifest, biểu tượng và service worker nên cài được lên màn hình chính và mở được khi không có mạng.
+Cần chạy trên https, ví dụ GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
+
+- **iPhone (Safari):** mở trang → nút Chia sẻ → *Thêm vào MH chính*.
+- **Android (Chrome):** mở trang → menu ⋮ → *Cài đặt ứng dụng* (hoặc *Thêm vào màn hình chính*).
+
+Khi sửa mã, tăng `VERSION` trong `sw.js` để điện thoại tải bản mới.
+
 ## Cấu trúc
 
 | Tệp | Nội dung |
@@ -30,6 +40,7 @@ npx serve .
 | `cards.js` | Phôi thiệp và khung ảnh chia sẻ (SVG) |
 | `art.js` | Họa tiết giấy cắt (mây, đèn lồng, hoa) |
 | `img/` | Ảnh minh họa các dịp lễ |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Cài đặt như ứng dụng và chạy offline |
 
 Dữ liệu người dùng lưu trong `localStorage` của trình duyệt (tiền tố `nepviet:`).
 Nội dung văn hóa cần được chuyên gia duyệt trước khi phát hành.
